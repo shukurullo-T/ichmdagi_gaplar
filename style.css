@@ -1,0 +1,385 @@
+/* ==================== ASOSIY SOZLAMALAR ==================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #14051f;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  color: #fff;
+  user-select: none;
+}
+
+#heartsCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.script-title,
+.script-heading {
+  font-family: 'Dancing Script', 'Segoe Script', cursive;
+}
+
+/* ==================== YUQORI OVOZ TUGMASI ==================== */
+.mute-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 190, 215, 0.4);
+  background: rgba(25, 6, 38, 0.65);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mute-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(255, 60, 120, 0.6);
+}
+
+/* ==================== SAHNALAR (SCENES) ==================== */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ==================== 1-BOSQICH: BOSHLANG'ICH YURAK ==================== */
+.start-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 460px;
+}
+
+.heart-trigger {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.heart-glow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 46, 99, 0.65) 0%, rgba(255, 46, 99, 0) 70%);
+  animation: pulseAura 1.4s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.heart-icon {
+  position: relative;
+  font-size: clamp(115px, 30vw, 165px);
+  line-height: 1;
+  color: #ff2e63;
+  filter: drop-shadow(0 0 28px #ff2e63) drop-shadow(0 0 65px rgba(255, 46, 99, 0.75));
+  animation: heartBeat 1.15s infinite;
+  display: block;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.11); }
+}
+
+@keyframes pulseAura {
+  0%, 100% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1.28); opacity: 1; }
+}
+
+.script-title {
+  font-size: clamp(34px, 8.5vw, 52px);
+  color: #ffe0ec;
+  text-shadow: 0 0 22px rgba(255, 70, 130, 0.85);
+  margin-top: 10px;
+}
+
+.start-hint {
+  margin-top: 8px;
+  font-size: 16px;
+  color: rgba(255, 230, 240, 0.85);
+}
+
+.start-cta {
+  margin-top: 22px;
+}
+
+/* ==================== OYNA KARTALAR (GLASS CARDS) ==================== */
+.glass-card {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 28px;
+  padding: 30px 24px 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 185, 212, 0.38);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 22px 75px rgba(255, 25, 95, 0.32), inset 0 0 40px rgba(255, 120, 170, 0.1);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.4s ease;
+}
+
+.scene.active .glass-card {
+  transform: translateY(0) scale(1);
+}
+
+.card-Heart-top {
+  font-size: 46px;
+  line-height: 1;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 16px rgba(255, 46, 99, 0.8));
+  animation: heartBeat 1.4s infinite;
+}
+
+/* ==================== 2-BOSQICH: HIKOYA / YARASHISH GAPLARI ==================== */
+.story-step-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ff9ebb;
+  background: rgba(255, 46, 99, 0.18);
+  border: 1px solid rgba(255, 130, 170, 0.35);
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.script-heading {
+  font-size: clamp(30px, 7.5vw, 42px);
+  color: #ffd1e1;
+  text-shadow: 0 0 16px rgba(255, 70, 130, 0.75);
+  margin-bottom: 14px;
+}
+
+.story-text {
+  font-size: clamp(17.5px, 4.6vw, 21px);
+  line-height: 1.68;
+  color: #fff5f8;
+  margin-bottom: 22px;
+}
+
+.story-dots,
+.progress-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 16px 0 20px;
+}
+
+.story-dots i,
+.progress-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  transition: all 0.3s ease;
+}
+
+.story-dots i.done,
+.progress-dots i.done {
+  background: #ff5a8a;
+}
+
+.story-dots i.cur,
+.progress-dots i.cur {
+  background: #fff;
+  transform: scale(1.35);
+  box-shadow: 0 0 10px #ff5a8a;
+}
+
+/* ==================== TUGMALAR ==================== */
+.btn-primary {
+  border: none;
+  cursor: pointer;
+  border-radius: 40px;
+  padding: 14px 34px;
+  font: 800 17px 'Nunito', sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #ff2e63, #ff6f91);
+  box-shadow: 0 8px 28px rgba(255, 46, 99, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(255, 46, 99, 0.78);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+/* ==================== 3-BOSQICH: 8 TA KELISHUV SHARTI ==================== */
+.cond-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cond-num-badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff2e63, #ff7aa2);
+  box-shadow: 0 0 18px rgba(255, 46, 99, 0.75);
+}
+
+.cond-label {
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ff9dbb;
+}
+
+.cond-question {
+  font-size: clamp(18px, 4.7vw, 22px);
+  line-height: 1.62;
+  color: #fff6f9;
+  margin: 10px 0 12px;
+}
+
+.cond-ask {
+  margin: 6px 0 18px;
+}
+
+.ans-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.btn-ans {
+  flex: 1;
+  max-width: 210px;
+  border: none;
+  cursor: pointer;
+  border-radius: 22px;
+  padding: 15px 12px;
+  font: 800 17px 'Nunito', sans-serif;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+}
+
+.btn-ans:active {
+  transform: scale(0.93);
+}
+
+.ans-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #ff2e63, #ff6f91);
+  box-shadow: 0 8px 26px rgba(255, 46, 99, 0.55);
+}
+
+.btn-yes:hover {
+  box-shadow: 0 10px 32px rgba(255, 46, 99, 0.8);
+}
+
+.btn-no {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.btn-no:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.reaction-msg {
+  min-height: 28px;
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #ffd4e2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.reaction-msg.visible {
+  opacity: 1;
+}
+
+/* ==================== 4 & 5-BOSQICH: VA'DA VA YAKUN ==================== */
+.final-promise {
+  font-size: clamp(17.5px, 4.6vw, 20.5px);
+  line-height: 1.65;
+  color: #fff3f7;
+  margin: 14px 0 16px;
+}
+
+.final-question {
+  margin-bottom: 22px;
+}
+
+.done-heart {
+  font-size: 76px;
+  line-height: 1;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 24px #ff2e63);
+  animation: heartBeat 1.3s infinite;
+}
+
+.done-sub {
+  font-size: clamp(18px, 4.8vw, 22px);
+  line-height: 1.65;
+  color: #fff2f6;
+  margin-top: 14px;
+}

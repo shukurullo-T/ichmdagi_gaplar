@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Faqat Sen Uchun ❤</title>
+  <meta name="theme-color" content="#14051f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Orqa fondagi uchuvchi va urib turuvchi yuraklar canvasi -->
+  <canvas id="heartsCanvas"></canvas>
+
+  <!-- Ovozni yoqish / o'chirish tugmasi -->
+  <button id="muteBtn" class="mute-btn" type="button" aria-label="Musiqa ovozi">🔊</button>
+
+  <!-- ==================== 1-BOSQICH: KIRISH (YURAKCHA) ==================== -->
+  <section id="sceneStart" class="scene active">
+    <div class="start-box">
+      <button id="startHeartBtn" class="heart-trigger" type="button" aria-label="Boshlash">
+        <span class="heart-glow"></span>
+        <span class="heart-icon">❤</span>
+      </button>
+      <h1 class="script-title">Faqat sen uchun, jonim…</h1>
+      <p class="start-hint">Yurakchani ustiga bos 👆</p>
+      <button id="startTextBtn" class="btn-primary start-cta" type="button">
+        <span>❤ Ochish va tinglash</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 2-BOSQICH: YARASHISH GAPLARI ==================== -->
+  <section id="sceneStory" class="scene">
+    <div class="glass-card story-card">
+      <div class="card-Heart-top">❤</div>
+      <div class="story-step-badge" id="storyBadge">1 / 3 • Yuragimdagi gaplar</div>
+      <h2 class="script-heading" id="storyTitle">Salom, jonim… ❤</h2>
+      <p class="story-text" id="storyText"></p>
+      <div class="story-dots" id="storyDots"></div>
+      <button id="storyNextBtn" class="btn-primary" type="button">
+        <span id="storyNextLabel">Davom etish ➜</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 3-BOSQICH: 8 TA KELISHUV SHARTI ==================== -->
+  <section id="sceneCond" class="scene">
+    <div class="glass-card cond-card">
+      <div class="cond-header">
+        <span class="cond-num-badge" id="condNum">1</span>
+        <span class="cond-label" id="condProgressText">1 / 8 • Kelishuv sharti</span>
+      </div>
+
+      <p class="cond-question" id="condText"></p>
+      <div class="cond-ask script-heading">Rozimisan?</div>
+
+      <div class="ans-buttons">
+        <button id="btnCondYes" class="btn-ans btn-yes" type="button">
+          <span class="ans-icon">✓</span>
+          <span class="ans-text">Roziman</span>
+        </button>
+        <button id="btnCondNo" class="btn-ans btn-no" type="button">
+          <span class="ans-icon">✗</span>
+          <span class="ans-text">Rozi emasman</span>
+        </button>
+      </div>
+
+      <div class="reaction-msg" id="condReaction"></div>
+      <div class="progress-dots" id="condDots"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4-BOSQICH: VA'DA VA YAKUNIY SAVOL ==================== -->
+  <section id="sceneFinal" class="scene">
+    <div class="glass-card final-card">
+      <div class="card-Heart-top">💞</div>
+      <h2 class="script-title">Mening va’dam…</h2>
+      <p class="final-promise">
+        Seni baxtli qilish mening qo‘limdan keladi va men buni har kuni isbotlayman.
+        O‘tgan bir yil ichida qadringni juda yaxshi bildim.
+      </p>
+      <div class="final-question script-heading">Men bilan yarashasanmi, jonim? ❤</div>
+      <div class="ans-buttons">
+        <button id="btnFinalYes" class="btn-ans btn-yes" type="button">
+          <span class="ans-icon">✓</span>
+          <span class="ans-text">Roziman, yarashamiz ❤</span>
+        </button>
+        <button id="btnFinalNo" class="btn-ans btn-no" type="button">
+          <span class="ans-icon">✗</span>
+          <span class="ans-text">Yana gaplashib olaylik</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5-BOSQICH: YAKUNIY NATIJA ==================== -->
+  <section id="sceneDone" class="scene">
+    <div class="glass-card done-card">
+      <div class="done-heart" id="doneEmoji">❤</div>
+      <h2 class="script-title" id="doneTitle">Rahmat, jonim! 🥰</h2>
+      <p class="done-sub" id="doneText"></p>
+    </div>
+  </section>
+
+  <!-- Musiqa (boshi 20 sekund kesib tashlangan) -->
+  <audio id="bgm" src="assets/song.mp3" autoplay loop preload="auto" playsinline></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

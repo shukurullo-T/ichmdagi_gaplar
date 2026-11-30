@@ -1,0 +1,222 @@
+/* ==================== ADMIN PANEL CSS ==================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #120818;
+  color: #f4e9f0;
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.panel-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.muted {
+  opacity: 0.68;
+  font-size: 13px;
+}
+
+.login-card {
+  max-width: 360px;
+  margin: 16vh auto;
+  text-align: center;
+  background: #1f1029;
+  padding: 28px 24px;
+  border-radius: 18px;
+  border: 1px solid #3a2147;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #4a2c5a;
+  background: #120818;
+  color: #fff;
+  font-size: 16px;
+  margin: 16px 0 12px;
+}
+
+.btn-main,
+.btn-ghost {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  transition: transform 0.15s, opacity 0.2s;
+}
+
+.btn-main {
+  width: 100%;
+  background: linear-gradient(135deg, #ff2e63, #ff6f91);
+}
+
+.btn-ghost {
+  background: #2a1736;
+  border: 1px solid #4a2c5a;
+}
+
+.btn-main:active,
+.btn-ghost:active {
+  transform: scale(0.96);
+}
+
+.err-msg {
+  color: #ff6f91;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin-right: 6px;
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+
+.cond-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.cond-box {
+  background: #1f1029;
+  border: 1px solid #3a2147;
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.cond-box.yes-box {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.12);
+}
+
+.cond-box.no-box {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.cond-box .num-label {
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.cond-box .status-val {
+  font-size: 26px;
+  margin-top: 5px;
+}
+
+.cond-box .status-txt {
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.final-banner {
+  background: linear-gradient(135deg, #3b0f2a, #1f1029);
+  border: 1px solid #ff2e63;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  font-size: 17px;
+}
+
+.section-title {
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+.history-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #1f1029;
+  border: 1px solid #3a2147;
+  border-radius: 14px;
+  padding: 13px 15px;
+  margin-bottom: 9px;
+}
+
+.history-item.new-item {
+  animation: flashBg 2s ease;
+}
+
+@keyframes flashBg {
+  from { background: #5a1240; }
+  to { background: #1f1029; }
+}
+
+.badge-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.history-item.yes .badge-icon {
+  background: #16a34a;
+}
+
+.history-item.no .badge-icon {
+  background: #dc2626;
+}
+
+.history-item.visit .badge-icon {
+  background: #7c3aed;
+}
+
+.item-body .item-title {
+  font-size: 15px;
+  line-height: 1.48;
+}
+
+.item-body .item-meta {
+  font-size: 12px;
+  opacity: 0.58;
+  margin-top: 5px;
+}

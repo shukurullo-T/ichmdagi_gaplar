@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Uning Javoblari 🔐</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Login Oynasi -->
+  <div id="loginBox" class="login-card">
+    <h1>🔐 Admin Panel</h1>
+    <p class="muted">Parolni kiriting (oddiy parol: <b>admin123</b>)</p>
+    <input id="pwInput" type="password" placeholder="Parol" value="admin123" autofocus>
+    <button id="loginBtn" class="btn-main" type="button">Kirish</button>
+    <p id="errMsg" class="err-msg"></p>
+  </div>
+
+  <!-- Asosiy Admin Panel -->
+  <div id="panelBox" class="panel-wrap" hidden>
+    <header class="panel-header">
+      <div>
+        <h1>❤ Kelishuv Shartlari Natijalari</h1>
+        <span class="muted">
+          <span class="live-dot"></span>
+          Jonli kuzatuv — u pitichka (✓) yoki (✗) bosishi bilan shu yerda chiqadi
+        </span>
+      </div>
+      <div class="header-actions">
+        <button id="notifBtn" class="btn-ghost" type="button">🔔 Bildirishnoma</button>
+        <button id="clearBtn" class="btn-ghost" type="button">🗑 Tozalash</button>
+        <button id="logoutBtn" class="btn-ghost" type="button">Chiqish</button>
+      </div>
+    </header>
+
+    <!-- Yakuniy javob bloki -->
+    <div id="finalBox"></div>
+
+    <!-- 8 ta shart katakchalari -->
+    <div id="condGrid" class="cond-grid"></div>
+
+    <h3 class="section-title">Barcha bosilgan javoblar (eng yangisi tepada)</h3>
+    <div id="historyList" class="history-list">
+      <p class="muted">Hali hech qanday javob kelmadi…</p>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
