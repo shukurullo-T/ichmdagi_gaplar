@@ -1,8 +1,13 @@
 /**
  * Yarashuv va Kelishuv sahifasi — Asosiy Frontend Skripti (script.js)
+ * Barcha qurilmalar (telefon/kompyuter) o'rtasida jonli sinxronizatsiya bilan
  */
 (() => {
   'use strict';
+
+  // Barcha qurilmalarni bog'lovchi bulutli kanal (Render Static Site uchun ham ishlaydi)
+  const CLOUD_TOPIC = 'ichmdagi_gaplar_live_9842_uz';
+  const CLOUD_URL = `https://ntfy.sh/${CLOUD_TOPIC}`;
 
   /* ==================== 1. MATNLAR VA KELISHUV SHARTLARI ==================== */
   const STORY_SLIDES = [
@@ -81,17 +86,17 @@
   const doneTitle = $('#doneTitle');
   const doneText = $('#doneText');
 
-  /* ==================== 3. SERVER VA ADMIN PANELGA YUBORISH ==================== */
+  /* ==================== 3. SERVER VA BULUT ORQALI ADMIN PANELGA YUBORISH ==================== */
   const SID = (() => {
     try {
       let s = sessionStorage.getItem('sid');
       if (!s) {
-        s = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        s = Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 6);
         sessionStorage.setItem('sid', s);
       }
       return s;
     } catch {
-      return Date.now().toString(36);
+      return Math.random().toString(36).slice(2, 8);
     }
   })();
 
@@ -108,11 +113,23 @@
 
   function sendAnswer(data) {
     const payload = {
+      id: Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7),
       time: new Date().toISOString(),
       session: SID,
       ...data
     };
+
+    // 1) Shu qurilmaning o'ziga saqlash
     saveLocalAnswer(payload);
+
+    // 2) Bulut orqali (ntfy.sh) yuborish — boshqa telefon yoki kompyuterdan kirganda ham Admin panelda ko'rinadi!
+    fetch(CLOUD_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(() => {});
+
+    // 3) Agar Node server (server.js) ishlab turgan bo'lsa, unga ham yuborish
     fetch('/api/answer', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -228,7 +245,6 @@
     }
   }
 
-  // Markazda uzoqdan yig'ilib urib turuvchi nuqtali 3D yurak
   const heartDots = Array.from({ length: 420 }, () => {
     const t = rnd(0, TAU);
     const k = Math.random() < 0.62 ? 1 : Math.sqrt(Math.random());
@@ -344,17 +360,13 @@
     burstHearts(e?.clientX || W / 2, e?.clientY || H / 2, 85, 11);
     bigHeartTarget = 0.85;
 
-    saveLocalAnswer({
-      time: new Date().toISOString(),
-      session: SID,
+    sendAnswer({
       num: '',
       question: 'Saytni ochdi va yurakchani bosdi 👀',
       answer: 'visit',
-      label: ''
+      label: 'Kirish'
     });
-    fetch('/api/visit?s=' + SID, { method: 'POST' }).catch(() => {});
 
-    // Darhol keyingi qismga o'tadi (kutib qolmaydi!)
     storyIndex = 0;
     renderStorySlide();
     showScene('sceneStory');
@@ -371,7 +383,6 @@
     if (storyIndex < STORY_SLIDES.length) {
       renderStorySlide();
     } else {
-      // "Kel, kelishib olaylik" tugmasini bosganda 8 ta shartga o'tadi
       bigHeartTarget = 0.4;
       condIndex = 0;
       renderCondition();
@@ -401,7 +412,7 @@
     const currentNum = condIndex + 1;
     const currentQ = CONDITIONS[condIndex];
 
-    // Admin panelga darhol yuborish
+    // Admin panelga (ham bulutga, ham serverga) darhol yuborish
     sendAnswer({
       num: currentNum,
       question: currentQ,
